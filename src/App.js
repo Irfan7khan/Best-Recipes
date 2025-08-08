@@ -1,25 +1,35 @@
-import logo from './logo.svg';
-import './App.css';
+
+import { useState } from 'react';
+import Navbar from './component/Navbar';
+import CardsData from './Pages/CardsData';
+import { Routes, Route } from 'react-router-dom';
+import CardDetailes from './Pages/CardDetailes';
+import Footer from './Pages/Footer';
+import Hero from './Pages/Hero';
+
+
 
 function App() {
+  const [inputData, setInputData] = useState("")
+  const [buttonData, setbuttontData] = useState("")
+  const [showResult, setShowResult] = useState(false)
+  const handleButtonClick = () => {
+    if (inputData.trim() !== "") {
+      setbuttontData(inputData)
+      setShowResult(true)
+    }
+  }
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <Navbar getData={setInputData} onSearchClick={handleButtonClick} />
+      <Routes>
+        <Route path='/' element={!showResult ? (<Hero />) : (<CardsData searchQure={buttonData} />)} />
+        <Route path='/:id' element={<CardDetailes />} />
+      </Routes>
+      <Footer />
     </div>
   );
 }
+
 
 export default App;

@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.navbar-container {
+  width: 100%;
+}
+
+.nav-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #6a3093, #a044ff);
+  color: white;
+  padding: 1rem 2rem;
+  gap: 1rem;
+}
+
+.foodLogo {
+  font-family: "Dancing Script", cursive;
+  font-weight: 700;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  white-space: nowrap;
+}
+
+.input-container {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  width: 100%;
+  max-width: 500px;
+  margin-left: auto;
+}
+
+.searchInput {
+  flex: 1;
+  height: 42px;
+  font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+  padding: 0 0.8rem;
+  text-align: center;
+  border: none;
+  border-bottom-left-radius: 12px;
+  border-top-left-radius: 12px;
+  outline: none;
+}
+
+.input-button {
+  width: 3rem;
+  height: 42px;
+  font-size: 1.2rem;
+  background-color: aqua;
+  color: white;
+  border: none;
+  border-bottom-right-radius: 12px;
+  border-top-right-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .nav-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .input-container {
+    width: 100%;
+    margin: 0;
+  }
+
+  .searchInput {
+    height: 36px;
+    font-size: 0.9rem;
+  }
+
+  .input-button {
+    height: 36px;
+    font-size: 1rem;
+  }
+
+  .foodLogo {
+    text-align: center;
+  }
+}
